@@ -16,6 +16,7 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
 authors = [{ name = "Tushar Gupta", email = "tushar.gp.93@gmail.com" }]
+maintainers = [{ name = "Siddharth Verma", email = "sv03015@gmail.com" }]
 dependencies = [
   "httpx>=0.28",
   "mcp>=2.0,<3",

@@ -173,6 +173,18 @@ python -m mcp_server_toolkit --transport stdio
 
 Postgres support is optional: `pip install mcp-server-toolkit[postgres]` and set `MCP_TOOLKIT_DATABASE_URL` to a `postgresql://` URL.
 
+## Fork Notes / Changes
+
+This repository builds on the original MIT-licensed `mcp-server-toolkit` by Tushar Gupta with the following fixes and regression tests:
+
+- Fixed `MCP_TOOLKIT_OPENAPI_ALLOWED_HOSTS` comma-separated env var parsing via `pydantic_settings.NoDecode`
+- Fixed `wrap_query_with_row_limit` so trailing `--` SQL comments cannot comment out the outer `LIMIT` clause
+- Fixed cross-platform SQLite read-only URI construction (`Path.as_uri()`) for Windows paths and special characters
+- Ensured SQLite connections are closed after queries using `contextlib.closing`
+- Hardened OpenAPI HTTP handling (removed redundant URL validation, raised explicit errors on truncated remote specs, percent-encoded `path_params`, and safely merged `query_params`)
+- Fixed GitHub repository summaries so PR-only issue pages display `_No open issues in the first page._`
+- Added regression tests covering each fix (`test_config.py`, `test_sql_safety.py`, `test_server.py`, `test_github.py`, `test_openapi.py`)
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
